@@ -66,9 +66,3 @@
 - `beforeDeleteSchedule` 일정 삭제 정의
 - 참고
    - [event](https://nhn.github.io/tui.calendar/latest/Calendar#event-afterRenderSchedule)
----
-### TZDate
-- tui에서 제공하는 날짜+시간 클래스
-- 분석 더 필요..
-- 참고
-   - [TZDate](https://nhn.github.io/tui.calendar/latest/TZDate)
