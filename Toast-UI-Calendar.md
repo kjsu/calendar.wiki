@@ -1,0 +1,74 @@
+### 개요
+- 참고 사이트
+   - [공식](https://nhn.github.io/tui.calendar/latest/)
+   - [github](https://github.com/nhn/tui.calendar/tree/master/docs)
+   - [튜토리얼](https://forward.nhn.com/2020/seoul/hands-on-labs/toastui.calendar-timetable/index.html)
+---
+### 초기 구성
+- `npm i tui-calendar`
+- `<div id="calendar" style="height: 800px;"></div>` 생성
+- 라이브러리 및 css 로드
+   - `import Calendar from 'tui-calendar'`
+   - `import 'tui-calendar/dist/tui-calendar.css'`
+   - `import 'tui-date-picker/dist/tui-date-picker.css'` tui 기본 제공 popup을 사용할 때
+   - `import 'tui-time-picker/dist/tui-time-picker.css'` tui 기본 제공 popup을 사용할 때
+---
+### Calendar 객체 생성
+- `new Calendar('#calendar', options)`
+- `options` 세부 내용
+   - `defaultView: 'week'` 캘린더의 기본 뷰 선택
+   - `useCreationPopup: true` tui에서 기본 제공하는 일정 생성 팝업 사용
+   - `useDetailPopup: true` tui에서 기본 제공하는 상세 팝업 사용
+   - `template: { ... }` css 커스터마이징, 기본 제공 UI의 추가? 분석 더 필요
+   - `week: { ... }` week 뷰 설정 내용
+      - `daynames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']` 날짜 옆 출력 (다국어 대응 필요)
+      - `startDayOfWeek: 0` 시작 요일, 0부터 일요일
+      - `narrowWeekend: false` 주말 열을 1/2 좁게
+      - `hourStart: 7` week에서 출력할 시작 시간
+      - `hourEnd: 18` week에서 출력할 끝 시간
+- 참고
+   - [Options](https://nhn.github.io/tui.calendar/latest/Options)
+---
+### 캘린더 등록
+- 캘린더는 일정을 분류하는 단위, 일정을 생성할 때 캘린더를 선택하게 됨
+- `calendar.setCalendars([ props, ... ])`
+- props 세부 내용
+   - `id: 'REQUEST'` 일정 생성할 때 전달하는 필수 유니크 값
+   - `name: '신청'` 일정 생성 팝업에서 출력되는 이름
+   - `color: '#ffffff'`
+   - `bgColor: '#ff5583'`
+   - `dragBgColor: '#ff5583'`
+   - `borderColor: '#ff5583'`
+- 참고
+   - [setCalendars](https://nhn.github.io/tui.calendar/latest/Calendar#setCalendars)
+---
+### 일정 등록
+- `calendar.createSchedules([ schedule1, schedule2, ... ])`
+- schedule 세부 내용
+   - `calendarId: 'REQUEST'`
+   - `id: String(Math.random() * 100000000000000000)` 일정 고유 id
+   - `title` 일정 제목
+   - `category` 일정 종류(`'time'` 일반 일정, `'allday'`, `'milestone'`, `'task'`)
+   - `start` 시작 시간 (`TZDate`)
+   - `end` 종료 시간 (`TZDate`)
+- 참고
+   - [createSchedules](https://nhn.github.io/tui.calendar/latest/Calendar#createSchedules)
+   - [deleteSchedule](https://nhn.github.io/tui.calendar/latest/Calendar#deleteSchedule)
+   - [Schedule](https://nhn.github.io/tui.calendar/latest/Schedule)
+--- 
+### 이벤트 핸들러 등록
+- `calendar.on('이벤트핸들러명', 함수)`
+- `calendar.on('beforeCreateSchedule', scheduleData => { ... })`
+   - `on` 이벤트 핸들러 정의 함수
+   - `scheduleData`로 팝업에서 작성한 데이터가 넘어옴
+- `beforeCreateSchedule` 일정 생성 팝업에서 일정 정보를 저장하는 이벤트 핸들러 정의
+- `beforeUpdateSchedule` 일정 편집 정의
+- `beforeDeleteSchedule` 일정 삭제 정의
+- 참고
+   - [event](https://nhn.github.io/tui.calendar/latest/Calendar#event-afterRenderSchedule)
+---
+### TZDate
+- tui에서 제공하는 날짜+시간 클래스
+- 분석 더 필요..
+- 참고
+   - [TZDate](https://nhn.github.io/tui.calendar/latest/TZDate)
